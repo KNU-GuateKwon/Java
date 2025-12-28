@@ -6,12 +6,17 @@ public class InstanceofExample {
 		person.walk();
 		
 		if (person instanceof Student) {
-			Student student = (Student) person;
+			Student student = (Student) person; // 참조 변수의 타입을 변화 시키는 코드
 			
 			System.out.println("studentNo: " + student.studentNo);
 			student.study();
 		}
 		if(person instanceof Student student) {
+			/*
+			if (person instanceof Student) {
+				Student student = (Student) person;
+			} 와 완벽히 동일하게 컴파일 되는 코드
+			 */
 			System.out .println("studentNo: " + student.studentNo);
 			student.study();
 		}
