@@ -6,6 +6,7 @@ public class Car3Example {
 		Car3 myCar3 = new Car3();
 		
 		myCar3.setSpeed(-30);
+		// myCar.speed = 50; -> 컴파일 에러 
 		System.out.println("현재속도: " + myCar3.getSpeed());
 		
 		myCar3.setSpeed(60);
