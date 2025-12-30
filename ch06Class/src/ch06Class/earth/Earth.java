@@ -12,7 +12,8 @@ public class Earth {
 	
 	public Earth() {
 		// EARTH_SURFACE_AREA = 0.0 이렇게 초기화 못함.
-		// 생성자 내부에서 static final 상수 초기화 안됨.
-		// static 상수는 Earth 객체 생성 이전에 만들어짐.
+		// 생성자 내부에서 static final 상수 초기화 안됨(final 특징)
+		// static 상수는 Earth 객체 생성 이전에 만들어짐(static 특징)
+		// 
 	}
 }
