@@ -14,4 +14,16 @@ public class SupersonicAirplane extends Airplane {
 			super.fly();
 		}
 	}
+
+	@Override
+	public void land() {
+		// TODO Auto-generated method stub
+		super.land();
+	}
+
+	@Override
+	public void takeOff() {
+		// TODO Auto-generated method stub
+		super.takeOff();
+	}
 }

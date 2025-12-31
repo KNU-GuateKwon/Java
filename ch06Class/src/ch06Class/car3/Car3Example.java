@@ -17,5 +17,4 @@ public class Car3Example {
 		}
 		System.out.println("현재 속도: " + myCar3.getSpeed());
 	}
-
 }
