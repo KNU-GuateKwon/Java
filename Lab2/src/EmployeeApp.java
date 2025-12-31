@@ -2,6 +2,7 @@
 import java.util.Scanner;
 
 public class EmployeeApp {
+	private static final int MAX_NUM = 5;
 	
 	private static void printTitle(String title1, String title2) {
 		System.out.println("----------------------------------------");
@@ -40,6 +41,13 @@ public class EmployeeApp {
 		for (Employee employee : employees) {
 			employee.printEmployee();
 		}
+		
+		System.out.println();
+		
+		for (Employee employee : employees) {
+			System.out.print(employee.toString());
+			
+		}
 	}
 	
 	
@@ -49,31 +57,30 @@ public class EmployeeApp {
 		Scanner scanner = new Scanner(System.in);
 		Employee[] employees = new Employee[5];
 		
-		employees[0] = new Employee();
+		for (int i = 0; i < MAX_NUM; i++) {
+			employees[i] = new Employee();
+		}
+		
 		employees[0].setName("Alan", "Cooper");
 		employees[0].setPosition("Senior Engineer");
 		employees[0].setAge(34);
 		employees[0].setSalary(6500000);
 		
-		employees[1] = new Employee();
 		employees[1].setName("Brendan", "Eich");
 		employees[1].setPosition("Junior Engineer");
 		employees[1].setAge(26);
 		employees[1].setSalary(5000000);
 
-		employees[2] = new Employee();
 		employees[2].setName("Dennis", "Richie");
 		employees[2].setPosition("Chief Engineer");
 		employees[2].setAge(38);
 		employees[2].setSalary(7800000);
 
-		employees[3] = new Employee();
 		employees[3].setName("Larry", "Wall");
 		employees[3].setPosition("Team Leader");
 		employees[3].setAge(42);
 		employees[3].setSalary(8200000);
 		
-		employees[4] = new Employee();
 		employees[4].setName("Richard", "Stallman");
 		employees[4].setPosition("Project Manager");
 		employees[4].setAge(46);

@@ -31,8 +31,11 @@ public class Employee {
 	public void printEmployee() {
 		System.out.printf("%-20s %3d %20s %,15d\n", getName(), getAge(), getPosition(), getSalary());
 	}
-
 	
+	public String toString() {
+		return String.format("%-20s %3d %20s %,15d\n", getName(), getAge(), getPosition(), getSalary());
+	}
+
 	public int getAge() {
 		return age;
 	}
