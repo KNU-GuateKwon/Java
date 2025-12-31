@@ -17,7 +17,12 @@ public class Player {
 		return name;
 	}
 	
-	public void setSum(int sum) {
+	public void addSum(int sum) {
 		this.sum += sum;
 	}
+	
+	public void subSum(int sum) {
+		this.sum -= sum;
+	}
+	
 }

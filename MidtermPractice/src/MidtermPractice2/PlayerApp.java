@@ -12,7 +12,7 @@ public class PlayerApp {
 		
 		
 		System.out.println("-------------------------------------------------------");
-		System.out.println("				Rolling Dice Game Start");
+		System.out.println("		Rolling Dice Game Start");
 		System.out.println("-------------------------------------------------------");
 
 		while(true) {
@@ -20,11 +20,21 @@ public class PlayerApp {
 				first = (int)(Math.random() * 6) + 1;
 				second = (int)(Math.random() * 6) + 1;
 				sum = first + second;
-				alice.setSum(sum);
+
 				if (first == second) {
-					System.out.printf("[Alice] (%d, %d)= %d Roll Again!\n", first, second, sum);
+					if (first == 2 && second == 2 ||
+						first == 4 && second == 4 ||
+						first == 6 && second == 6 ) {
+						alice.subSum(sum);
+						System.out.printf("[Alice] (%d, %d)= %d OOPS!\n", first, second, alice.getSum());
+					} else {
+						alice.addSum(sum);
+						System.out.printf("[Alice] (%d, %d)= %d Roll Again!\n", first, second, alice.getSum());
+						if (alice.getSum() >= 50) break; 
+					}
 				} else {
-					System.out.printf("[Alice] (%d, %d)= %d\n", first, second, sum);
+					alice.addSum(sum);
+					System.out.printf("[Alice] (%d, %d)= %d\n", first, second, alice.getSum());
 					break;
 				}
 			}
@@ -35,11 +45,21 @@ public class PlayerApp {
 				first = (int)(Math.random() * 6) + 1;
 				second = (int)(Math.random() * 6) + 1;
 				sum = first + second;
-				bob.setSum(sum);
+
 				if (first == second) {
-					System.out.printf("%35s [Bob] (%d, %d)= %d Roll Again!\n", "", first, second, sum);
+					if (first == 2 && second == 2 ||
+						first == 4 && second == 4 ||
+						first == 6 && second == 6 ) {
+						bob.subSum(sum);
+						System.out.printf("%35s [Bob] (%d, %d)= %d OOPS! \n", "", first, second, bob.getSum());
+					} else {
+						bob.addSum(sum);
+						System.out.printf("%35s [Bob] (%d, %d)= %d Roll Again!\n", "", first, second, bob.getSum());
+						if (bob.getSum() >= 50) break; 
+					}
 				} else {
-					System.out.printf("%35s [Bob] (%d, %d)= %d\n", "", first, second, sum);
+					bob.addSum(sum);
+					System.out.printf("%35s [Bob] (%d, %d)= %d\n", "", first, second, bob.getSum());
 					break;
 				}
 			}
