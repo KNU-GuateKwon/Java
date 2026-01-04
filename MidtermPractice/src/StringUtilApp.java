@@ -64,11 +64,8 @@ public class StringUtilApp {
 						slicedText = stringUtil.sliceString(text, start, end);
 						System.out.println("Sliced String: " + slicedText);
 					}
-					
-
-
 			}
-			
+			scanner.close();
 		}
 	}
 }
