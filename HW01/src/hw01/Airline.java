@@ -8,7 +8,7 @@ public class Airline {
 	private int row;
 	private int col;
 	private int[][] seatsArray = new int[MAX_ROW][MAX_COL];
-	private char[] seatsRowChar = { 'D', 'C', 'B', 'A' };
+	private char[] seatsRowChar = new char[MAX_ROW];
 	
 	public Airline(String name, int row, int col) {
 		this.name = name;
@@ -22,6 +22,7 @@ public class Airline {
 			for (int j = 0; j < col; j++) {
 				seatsArray[i][j] = 0;
 			}
+			seatsRowChar[row - (i + 1)] = (char)('A' + i);
 		}
 	}
 	
