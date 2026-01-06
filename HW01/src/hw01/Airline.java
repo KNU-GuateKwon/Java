@@ -2,18 +2,24 @@
 package hw01;
 
 public class Airline {
-	private static final int ROW = 4;
-	private static final int COL = 10;
-	private int[][] seatsArray = new int[ROW][COL];
+	private static final int MAX_ROW = 8;
+	private static final int MAX_COL = 80;
+	private String name;
+	private int row;
+	private int col;
+	private int[][] seatsArray = new int[MAX_ROW][MAX_COL];
 	private char[] seatsRowChar = { 'D', 'C', 'B', 'A' };
 	
-	public Airline() {
-		initSeatArray();
+	public Airline(String name, int row, int col) {
+		this.name = name;
+		this.row = row;
+		this.col = col;
+		initSeatArray(row, col);
 	}
 	
-	private void initSeatArray() {
-		for (int i = 0; i < ROW; i++) {
-			for (int j = 0; j < COL; j++) {
+	private void initSeatArray(int row, int col) {
+		for (int i = 0; i < row; i++) {
+			for (int j = 0; j < col; j++) {
 				seatsArray[i][j] = 0;
 			}
 		}
@@ -52,6 +58,18 @@ public class Airline {
 	public int getSeatValue(int row, int col) {
 		return seatsArray[row][col];
 	}
+	
+	public String getName() {
+		return name;
+	}
+	
+	public int row() {
+		return row;
+	}
+	
+	public int col() {
+		return col;
+	}
  	
 	
 	public int reserveSeat(String sitNumber) {
@@ -67,7 +85,7 @@ public class Airline {
 				displayRowColValue(rowChar, colString);
 				
 				colNum = Integer.parseInt(colString) - 1;
-				rowNum = 68 - rowChar; // D == 0 -> C -> B -> A 순으로
+				rowNum = 'D' - rowChar; // D == 0 -> C -> B -> A 순으로
 				
 				if (checkIndex(rowNum, colNum) == 1) 
 					updateSeat(rowNum, colNum, 1);
@@ -79,7 +97,7 @@ public class Airline {
 				displayRowColValue(rowChar, colString);
 				
 				colNum = Integer.parseInt(colString) - 1;
-				rowNum = 68 - rowChar;
+				rowNum = 'D' - rowChar;
 				
 				if (checkIndex(rowNum, colNum) == 1) 
 					updateSeat(rowNum, colNum, 1);
@@ -96,18 +114,18 @@ public class Airline {
 	
 	public void displaySeats() {
 		System.out.println("+-----------------------------------------------------------+");
-		System.out.println(" AAA 항공사 예약 현황");
+		System.out.printf(" %s 항공사 예약 현황\n", name);
 
-		for (int i = 0; i < ROW; i++) {
+		for (int i = 0; i < row; i++) {
 			System.out.println("+-----------------------------------------------------------+");
 			System.out.print("|");
-			for (int j = 0; j < COL; j++) {
+			for (int j = 0; j < col; j++) {
 				System.out.printf("%3d%c |", j + 1, seatsRowChar[i]);
 			}
 			System.out.println();
 			System.out.println("+-----------------------------------------------------------+");
 			System.out.print("|");
-			for (int j = 0; j < COL; j++) {
+			for (int j = 0; j < col; j++) {
 				if (getSeatValue(i, j) == 1)
 					System.out.printf("%4c |", 'O');
 				else 

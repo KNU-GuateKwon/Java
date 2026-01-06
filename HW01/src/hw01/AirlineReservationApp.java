@@ -7,7 +7,7 @@ public class AirlineReservationApp {
 
 	public static void main(String[] args) {
 		String seatNumber;
-		Airline airline = new Airline();
+		Airline airline = new Airline("AAA", 4, 10);
 		Scanner scanner = new Scanner(System.in);
 		
 		while(true) {
