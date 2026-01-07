@@ -14,7 +14,7 @@ public class RandomExample {
 		System.out.print("선택번호: ");
 		for (int i = 0; i < 6; i++) {
 			selectNumber[i] = random.nextInt(45) + 1; // 1 ~ 45
-			System.out.print(selectNumber[i] + " ");
+			System.out.printf("%3d", selectNumber[i]);
 		}
 		
 		System.out.println();
@@ -26,7 +26,7 @@ public class RandomExample {
 		System.out.print("당첨번호: ");
 		for(int i = 0; i < 6; i++) {
 			winningNumber[i] = random.nextInt(45) + 1;
-			System.out.print(winningNumber[i] + " ");
+			System.out.printf("%3d", winningNumber[i]);
 		}
 		System.out.println();
 		
