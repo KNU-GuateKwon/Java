@@ -1,19 +1,27 @@
 // 2021115744 권구태
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public class ReservationSystem implements ReservationInterface {
 	private final static int MAX_ROW = 8;
 	private final static int MAX_COL = 80;
 	
+	private String title;
 	private int row;
 	private int col;
 	private int reservedCount;
+	Scanner scanner;
 
 	private int[][] seats = new int[MAX_ROW][MAX_COL];
 	private char[] seatsRowChar = new char[MAX_ROW];
 
 	
-	public ReservationSystem(int row, int col) {
+	public ReservationSystem(String title, Scanner scanner, int row, int col) {
+		this.title = title;
 		this.row = row;
 		this.col = col;
+		this.scanner = scanner;
 		this.reservedCount = 0;
 		makeSeats(row, col);
 	};
@@ -212,6 +220,60 @@ public class ReservationSystem implements ReservationInterface {
 			}
 		}
 
+	}
+	
+	public void enterSystem() {
+		int options;
+		String seatName;
+		
+		while(true) {
+			System.out.println("-------------------------");
+			System.out.printf("%s 예약 시스템\n", title);
+			System.out.println("1. 좌석 예약");
+			System.out.println("2. 예약 취소");
+			System.out.println("3. 예약 현황 확인");
+			System.out.println("4. 메인 메뉴로 돌아가기");
+			System.out.println("-------------------------");
+			
+			System.out.print("번호를 입력해주세요: ");
+			
+			try {
+				options = scanner.nextInt();
+				scanner.nextLine();
+				
+				if (options == 4) {
+					System.out.println("항공사 예약 시스템을 종료하고 메인 메뉴로 돌아갑니다.");
+					return;
+				}
+				
+				switch(options) {
+					case 1: 
+						System.out.print("예약할 좌석 이름을 입력하세요: ");
+						seatName = scanner.nextLine();
+						if (reserveSeat(seatName) == 1) {
+							displaySeat(title);
+						}
+						
+						break;
+					case 2: 
+						System.out.print("취소할 좌석 이름을 입력하세요: ");
+						seatName = scanner.nextLine();
+						if (cancelSeat(seatName) == 1) {
+							displaySeat(title);
+						}
+						break;
+					case 3: 
+						displaySeat(title);
+						break;
+					default:
+						System.out.println("잘못된 메뉴 선택입니다. 숫자를 다시 입력해주세요 (1~4)");
+						break;
+				}
+			} catch (InputMismatchException e) {
+				scanner.nextLine();
+				System.out.println("잘못된 메뉴 선택입니다. 숫자를 다시 입력해주세요 (1~4)");
+			}
+		}
 	}
 
 }

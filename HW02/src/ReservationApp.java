@@ -9,8 +9,8 @@ public class ReservationApp {
 		int options;
 		
 		Scanner scanner = new Scanner(System.in);
-		AirlineSystem airlineSystem = new AirlineSystem(4, 10);
-		BusSystem busSystem = new BusSystem(3, 10);
+		ReservationSystem airlineSystem = new AirlineSystem("항공사", scanner, 4, 10);
+		ReservationSystem busSystem = new BusSystem("버스", scanner, 3, 10);
 		
 		while(true) {
 			System.out.println("-----------------------------------------------------------");
@@ -33,10 +33,10 @@ public class ReservationApp {
 				
 				switch(options) {
 				case 1:
-					airlineSystem.enterAirlineSystem(scanner);
+					airlineSystem.enterSystem();
 					break;
 				case 2:
-					busSystem.enterBusSystem(scanner);
+					busSystem.enterSystem();
 					break;
 				default:
 					System.out.println("잘못된 메뉴 선택입니다. 숫자를 다시 입력해주세요 (0~2)");
