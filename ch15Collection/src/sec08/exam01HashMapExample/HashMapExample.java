@@ -1,4 +1,4 @@
-package sec08.exam01;
+package sec08.exam01HashMapExample;
 
 import java.util.*;
 import java.util.Map.Entry;
