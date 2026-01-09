@@ -19,10 +19,12 @@ public class Member {
 	@Override
 	public boolean equals(Object obj) {
 		if (obj instanceof Member target) {
-			return target.name.equals(name) && (target.age == age);
+			if (this.name.equals(target.name) && this.age == target.age) 
+				return true;
+			 else 
+				return false;
 		} else {
 			return false;
 		}
 	}
-
 }
