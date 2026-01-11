@@ -6,7 +6,59 @@ import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
+
+class ComparatorPopulation implements Comparator<Location> {
+	@Override
+	public int compare(Location l1, Location l2) {
+		if (l1.getPopulation() < l2.getPopulation()) {
+			return -1;
+		} else if (l1.getPopulation() == l2.getPopulation()) {
+			return 0;
+		} else {
+			return 1;
+		}
+	}
+}
+
+class ComparatorCityName implements Comparator<Location> {
+	@Override
+	public int compare(Location l1, Location l2) {
+		if (l1.getCity().compareTo(l1.getCity()) < 0) {
+			return -1;
+		} else if (l1.getCity().compareTo(l1.getCity()) == 0) {
+			return 0;
+		} else {
+			return 1;
+		}
+	}
+}
+
+class ComparatorCountryName implements Comparator<Location> {
+	@Override
+	public int compare(Location l1, Location l2) {
+		if (l1.getCountry().compareTo(l1.getCountry()) < 0) {
+			return -1;
+		} else if (l1.getCountry().compareTo(l1.getCountry()) == 0) {
+			if (l1.getCity().compareTo(l1.getCity()) < 0) {
+				return -1;
+			} else if (l1.getCity().compareTo(l1.getCity()) == 0) {
+				return 0;
+			} else {
+				return 1;
+			}
+		} else {
+			return 1;
+		}
+	}
+}
+
+
 public class LocationManagerApp {
+	
+	 public static final Comparator<Location> BY_POPULATION =
+		        Comparator.comparing(Location::getPopulation);
+	 
+
 	
 	public static void displayMenu() {
 		System.out.println("----------------------------------------");
@@ -147,6 +199,7 @@ public class LocationManagerApp {
 		}
 		
 		Collections.sort(list, sortByPopulation);
+		Collections.sort(list, BY_POPULATION);
 		
 		for (int i = 0; i < list.size(); i++) {
 			location = list.get(i);
