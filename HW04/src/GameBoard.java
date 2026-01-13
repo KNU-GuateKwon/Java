@@ -1,5 +1,6 @@
 // 2021115744 권구태
 public class GameBoard {
+	// 전체 일어날 경우의 수를 모두 정의하고 시작하자.
 	private static final int MAX_BOARD_SIZE = 20;
 	private static final int MINE_SIZE = 5;
 	public String[][] board = new String[MAX_BOARD_SIZE][MAX_BOARD_SIZE];
@@ -12,12 +13,18 @@ public class GameBoard {
 		this.row = row;
 		this.col = col;
 		
+		initBoard();
+		generateRandomWine();
+	}
+	
+	public void initBoard() {
 		for(int i = 0; i < row; i++) {
-			for(int j = 0; j < col; j++) {
+			for(int j = 0; j < col; j++) 
 				board[i][j] = "";
-			}
 		}
-		
+	}
+	
+	public void generateRandomWine() {
 		while(true) {
 			if (mineCount == MINE_SIZE) break;
 
@@ -29,7 +36,6 @@ public class GameBoard {
 				mineCount++;
 			}
 		}
-		
 		remainResources = (row * col) - MINE_SIZE;
 	}
 	
