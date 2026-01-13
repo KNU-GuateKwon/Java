@@ -3,7 +3,7 @@ public class GameBoard {
 	// 전체 일어날 경우의 수를 모두 정의하고 시작하자.
 	private static final int MAX_BOARD_SIZE = 20;
 	private static final int MINE_SIZE = 5;
-	public String[][] board = new String[MAX_BOARD_SIZE][MAX_BOARD_SIZE];
+	public static String[][] board = new String[MAX_BOARD_SIZE][MAX_BOARD_SIZE];
 	int row, col;
 	private int mineCount = 0;
 	private int remainResources;
