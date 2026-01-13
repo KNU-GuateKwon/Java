@@ -7,6 +7,6 @@ public class WordCounterApp {
 		counter.sortMap();
 		//counter.clearMap();
 		//counter.InsertListToMap();
-		counter.displayResult();
+		counter.writeFile();
 	}
 }

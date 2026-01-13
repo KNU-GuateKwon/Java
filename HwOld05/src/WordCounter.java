@@ -1,21 +1,21 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Set;
 
 public class WordCounter {
 	String filename;
 	HashMap<String, Integer> map = new HashMap<String, Integer>();
-	List<Word> list = new ArrayList<Word>();
+	ArrayList<Word> list = new ArrayList<Word>();
 	int wordCount;
 	Reader reader = null;	
 	String line;
@@ -60,6 +60,28 @@ public class WordCounter {
 		}
 	}
 	
+	public void writeFile() {
+		try {
+			BufferedWriter br = new BufferedWriter(new FileWriter("output.txt"));
+			int count = 0;
+			
+			for(Word word : list) {
+				String writeText = String.format("[%20s]:%2d\t\t", word.word, word.count);
+				br.write(writeText);
+				
+				count++;
+				if (count % 4 == 0)
+					br.newLine();
+			}
+
+			br.close();
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
 //	public void clearMap() {
 //		map.clear();
 //	}
@@ -83,6 +105,8 @@ public class WordCounter {
 //				System.out.println();
 //		}
 //	}
+	
+	
 	
 	public void displayResult() {
 		int count = 0;
