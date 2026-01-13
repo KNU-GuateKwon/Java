@@ -19,10 +19,10 @@ public class MineSweeperApp {
 		GameBoard board = new GameBoard(5, 5);	
 		Scanner scanner = new Scanner(System.in);
 
-		Thread[] player = new Player[3];
-		player[0] = new Player("P1", board);
-		player[1] = new Player("P2", board);
-		player[2] = new Player("P3", board);
+		Thread[] players = new Player[3];
+		players[0] = new Player("P1", board);
+		players[1] = new Player("P2", board);
+		players[2] = new Player("P3", board);
 
 		System.out.println("===================================================");
 		System.out.println("                 Mine Sweeper Game                 ");
@@ -36,15 +36,14 @@ public class MineSweeperApp {
 		scanner.nextLine();
 		
 
-		player[0].start();
-		player[1].start();
-		player[2].start();
-
-		player[0].join();
-		player[1].join();
-		player[2].join();
+		for (Thread player : players) {
+			player.start();
+		}
+		for (Thread player : players) {
+			player.join();
+		}
 		
-		displayResultAll(player);
+		displayResultAll(players);
 		
 		scanner.close();
 	}
