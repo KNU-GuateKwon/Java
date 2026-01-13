@@ -72,10 +72,17 @@ public class GameBoard {
 
 	}
 	
-	synchronized public void findMine(int size, Player player) {
+	synchronized public int findMine(int size, Player player) {
 		int row = (int)(Math.random() * size);
 		int col = (int)(Math.random() * size);
 		String indexName = getBoardValue(row, col);
+		
+		if (player.getLifeTime() == 0 || getRemainResources() == 0) {
+			System.out.printf("%s thread finished! (lifetime: %d)\n", 
+					player.getName(), 
+					player.getLifeTime());
+			return 0;
+		}
 
 		
 		if (indexName.equals("B")) {
@@ -103,5 +110,7 @@ public class GameBoard {
 		}
 
 		displayBoard();
+		
+		return 1;
 	}
 }

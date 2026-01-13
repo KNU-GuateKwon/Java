@@ -16,14 +16,7 @@ public class Player extends Thread {
 	@Override
 	public void run() {
 		while(true) {
-			if (getLifeTime() == 0 || board.getRemainResources() == 0) {
-				System.out.printf("%s thread finished! (lifetime: %d)\n", 
-						getName(), 
-						getLifeTime());
-				break;
-			} 
-			
-			board.findMine(board.row, this);
+			if (board.findMine(board.row, this) == 0) break;
 			try {
 				Thread.sleep(1000); 
 				/* sleep(n) 호출 시:
