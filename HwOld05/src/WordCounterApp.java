@@ -9,5 +9,4 @@ public class WordCounterApp {
 		//counter.InsertListToMap();
 		counter.displayResult();
 	}
-
 }
