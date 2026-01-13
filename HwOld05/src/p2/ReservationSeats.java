@@ -5,11 +5,10 @@ public class ReservationSeats implements ReservationInterface {
 	private static final int MAX_COL = 50;
 	private int row;
 	private int col;
-	public String[][] seats = new String[MAX_ROW][MAX_COL];
-	int seatRowNum;
-	int seatColNum;
+	private int totalSeatsNum;
 	private int occupiedSeats;
 	private String name;
+	public String[][] seats = new String[MAX_ROW][MAX_COL];
 
 	
 	public ReservationSeats(int row, int col, String name) {
@@ -17,7 +16,7 @@ public class ReservationSeats implements ReservationInterface {
 		this.col = col;
 		this.name = name;
 		this.occupiedSeats = 0;
-		
+		this.totalSeatsNum = row * col;
 		makeSeats(this.row, this.col);
 	}
 	
@@ -37,8 +36,6 @@ public class ReservationSeats implements ReservationInterface {
 				seats[i][j] = "";
 		}
 	}
-	
-
 
 	@Override
 	synchronized public int reserveSeat(String seatName, Person person) {
@@ -46,11 +43,13 @@ public class ReservationSeats implements ReservationInterface {
 		int row = seatNum[0];
 		int col = seatNum[1];
 		
-		if (seatNum[0] == -1 || seatNum[1] == -1) {return 0;}
+		if (occupiedSeats == totalSeatsNum) return -1;
+		if (seatNum[0] == -1 || seatNum[1] == -1) return 0;
 		
 		String reserveSeat = seats[row][col];
 		if (reserveSeat.equals("")) {
 			seats[row][col] = person.getName();
+			occupiedSeats++;
 			System.out.printf("%s[%d][%d]: [예약] -> 예약 성공\n",
 					person.getName(), row, col);
 			displaySeat(name);
@@ -72,6 +71,7 @@ public class ReservationSeats implements ReservationInterface {
 		int row = seatNum[0];
 		int col = seatNum[1];
 		
+		if (occupiedSeats == totalSeatsNum) return -1;
 		if (row == -1 || col == -1) return 0;
 	
 		
@@ -82,6 +82,7 @@ public class ReservationSeats implements ReservationInterface {
 			
 		} else if (reserveSeat.equals(person.getName())) {
 			seats[row][col] = "";
+			occupiedSeats--;
 			System.out.printf("%s[%d][%d]: [예약 취소] -> 예약 취소 성공\n", 
 					person.getName(), row, col);
 			displaySeat(name);
@@ -100,30 +101,26 @@ public class ReservationSeats implements ReservationInterface {
 	public void displaySeat(String systemTitle) {
 		System.out.printf("\n[%s 예약 시스템]\n", systemTitle);
 		for (int i = 0; i < row; i++) {
-			for (int j = 0; j < col; j++) 
-				System.out.print("------");
-			System.out.println();
-			
+			printLine();
 			for (int j = 0; j < col; j++) 
 				System.out.printf("|%3d%c ", j + 1, row + 'A' - (i + 1));
-			
 			System.out.println("|");
 			
 			
-			for (int j = 0; j < col; j++) 
-				System.out.print("------");
-			System.out.println();
-
+			printLine();
 			for (int j = 0; j < col; j++) 
 				System.out.printf("|%4s ", seats[i][j]);
-			
 			System.out.println("|");
 		}
 		
-		for (int i = 0; i < col; i++) {
-			System.out.print("------");
-		}
+		printLine();
 		System.out.printf("\n\n\n");
+	}
+	
+	public void printLine() {
+		for (int j = 0; j < col; j++) 
+			System.out.print("------");
+		System.out.println();
 	}
 	
 	
@@ -174,5 +171,11 @@ public class ReservationSeats implements ReservationInterface {
 		return this.row - (alphabet - 'A' + 1);
 	}
 	
-	 
+	public int getOccupiedSeatsNum() {
+		return occupiedSeats;
+	}
+	
+	public int getTotalSeatsNum() {
+		return totalSeatsNum;
+	}
 }

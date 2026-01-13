@@ -1,7 +1,7 @@
 package p2;
 
 public class Person extends Thread {
-	private static final int LIFE_TIME = 10;
+	private static final int LIFE_TIME = 20;
 	ReservationSeats airplaneSeats;
 	ReservationSeats ktxSeats;
 	ReserveOrCancel roc;
@@ -21,24 +21,49 @@ public class Person extends Thread {
 	@Override
 	public void run() {
 		while(true) {
+			if (lifeTime == 0) {
+				System.out.printf("%s is done. lifeTime left %d\n", getName(), lifeTime);
+				break;
+			}
+			
 			int randNum = (int) (Math.random() * 4);
-
+			int result = -1;
 			
 			switch(randNum) {
 				case 0:			
-					
-					roc.reserveOrCancel(airplaneSeats, generateSeatName(airplaneSeats), this, 0);
+					result = roc.reserveOrCancel(
+							airplaneSeats, 
+							generateSeatName(airplaneSeats), 
+							this, 
+							0);
 					break;
 				case 1:
-					roc.reserveOrCancel(ktxSeats, generateSeatName(ktxSeats), this, 0);
+					result = roc.reserveOrCancel(
+							ktxSeats, 
+							generateSeatName(ktxSeats), 
+							this, 
+							0);
 					break;
 				case 2:
-					roc.reserveOrCancel(airplaneSeats, generateSeatName(airplaneSeats), this, 1);
+					result = roc.reserveOrCancel(
+							airplaneSeats, 
+							generateSeatName(airplaneSeats), 
+							this, 
+							1);
 					break;
 				case 3:
-					roc.reserveOrCancel(ktxSeats, generateSeatName(ktxSeats), this, 1);
+					result = roc.reserveOrCancel(
+							ktxSeats, 
+							generateSeatName(ktxSeats), 
+							this, 
+							1);
 					break;
-			}
+				}
+			
+			if (result == 1) 
+				success++;
+			else if (result == 0)
+				lifeTime--;
 			
 			try {
 				Thread.sleep(1000);
